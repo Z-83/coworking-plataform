@@ -1,0 +1,23 @@
+groups:
+  - name: coworking-alerts
+    rules:
+      - alert: ServicioCaido
+        expr: up == 0
+        for: 1m
+        labels: {severity: critical}
+        annotations:
+          summary: "El objetivo {{ $labels.job }} esta caido (DOWN)"
+
+      - alert: TasaDeErroresAlta
+        expr: sum(rate(orders_requests_total{status=~"5.."}[2m])) / sum(rate(orders_requests_total[2m])) > 0.05
+        for: 2m
+        labels: {severity: warning}
+        annotations:
+          summary: "Mas del 5% de las solicitudes de orders-service responden con error 5xx"
+
+      - alert: LatenciaP95Alta
+        expr: histogram_quantile(0.95, sum(rate(orders_request_duration_seconds_bucket[5m])) by (le)) > 1
+        for: 5m
+        labels: {severity: warning}
+        annotations:
+          summary: "El percentil 95 de latencia supera 1 segundo"

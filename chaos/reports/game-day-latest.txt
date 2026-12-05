@@ -1,0 +1,21 @@
+GAME DAY - INFORME DE SIMULACION
+Fecha: 2026-12-05 15:04:39 -0500
+Modo: DRY_RUN=true (sin llamadas ni cambios en AWS)
+API local: http://localhost:8004
+
+1/5 RDS: SIMULADO. No se reinicio ninguna base de datos.
+    Observar: disponibilidad de /health, metricas de PostgreSQL y trazas.
+2/5 Lambda: SIMULADO. No se cambio la concurrencia ni se invoco AWS.
+    Observar: throttles y errores en el dashboard/CloudWatch del laboratorio.
+3/5 Contrato API: SIMULADO. No se ejecuto SAM ni se desplego un cambio.
+4/5 SQS: SIMULADO. Se preparan 10 mensajes de prueba; no se envia ninguno.
+    Observar: profundidad/antiguedad de cola y alertas en el laboratorio.
+5/5 OpenAI: SIMULADO. No se envio una solicitud ni se uso una credencial.
+
+API local /health: OK.
+Prueba negativa local de API: OK (espacio inexistente respondio HTTP 404).
+Endpoint local /metrics: OK.
+
+RESULTADO: 5/5 escenarios simulados; acciones AWS ejecutadas: 0.
+Este informe no representa una prueba real de RDS, Lambda, SAM, SQS u OpenAI.
+Informe guardado en: /c/Users/HP/Downloads/coworking-platform/coworking-platform/chaos/reports/game-day-latest.txt
