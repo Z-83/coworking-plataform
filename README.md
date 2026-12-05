@@ -39,11 +39,15 @@ Usa el mismo puerto que elegiste para `ORDERS_PORT`:
 
 | Servicio | URL | Que mirar |
 |---|---|---|
+| Frontend de demostracion | http://localhost:8002 | estado de la API, reservas y resumen de metricas |
 | orders-service | http://localhost:8002/metrics | metricas en texto |
 | Prometheus | http://localhost:9090/targets | los 2 objetivos en **UP** |
 | Jaeger | http://localhost:16686 | servicio `orders-service` -> Find Traces |
 | Grafana | http://localhost:3000 (admin / admin) | Dashboards -> carpeta **Coworking** |
 
+El frontend se sirve desde la misma API. Permite consultar y crear reservas,
+ver señales clave de `/metrics` y abrir las herramientas de observabilidad. Si
+configuraste `ORDERS_PORT`, abre el frontend en `http://localhost:<ORDERS_PORT>`.
 Grafana carga sola el datasource de Prometheus, el de Jaeger y el dashboard
 "Coworking - orders-service" (carpeta `observability/`).
 Si configuraste `ORDERS_PORT`, sustituye `8002` por ese puerto en las URLs.

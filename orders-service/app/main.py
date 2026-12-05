@@ -5,9 +5,11 @@ Ejecutar en local:  uvicorn app.main:app --reload --port 8000
 import os
 import time
 from datetime import date
+from pathlib import Path
 from typing import Optional
 
 from fastapi import Depends, FastAPI, HTTPException
+from fastapi.responses import FileResponse
 from pydantic import BaseModel
 from sqlalchemy import Boolean, Column, Integer, String, create_engine, func, select, text
 from sqlalchemy.orm import Session, declarative_base, sessionmaker
@@ -80,6 +82,13 @@ def refresh_active_gauge(db: Session) -> None:
 app = FastAPI(title="orders-service (Coworking)")
 app.middleware("http")(metrics.metrics_middleware)
 setup_telemetry(app, engine)
+
+FRONTEND_INDEX = Path(__file__).parent / "static" / "index.html"
+
+
+@app.get("/", include_in_schema=False)
+def frontend():
+    return FileResponse(FRONTEND_INDEX)
 
 
 @app.on_event("startup")
