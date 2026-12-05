@@ -70,12 +70,7 @@ El Game Day informa los cinco escenarios, valida la salud, el contrato negativo 
 
 ## Repositorio Git
 
-El proyecto se inicializa como repositorio local en la rama `main`. No se publica automaticamente en GitHub. Si ya creaste un repositorio remoto, conectalo y sube la rama:
-
-```bash
-git remote add origin <URL_DEL_REPOSITORIO>
-git push -u origin main
-```
+El proyecto se versiona en la rama `main` y se publica en [github.com/Z-83/coworking-plataform](https://github.com/Z-83/coworking-plataform).
 
 ## Estructura
 
